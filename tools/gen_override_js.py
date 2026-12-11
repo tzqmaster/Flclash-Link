@@ -56,6 +56,8 @@ SCENARIO_DEFAULT = {
     '🌐 未匹配': 'DIRECT',
 }
 NO_INJECT = {'🧪 节点测速'}
+# 🌐 未匹配 不引用 🚀 节点选择——否则节点选择会被折叠、首页看不到
+REMOVE_FROM = {'🌐 未匹配': ['🚀 节点选择']}
 
 
 def js(v):
@@ -77,6 +79,9 @@ for g in groups:
         lines_head.append("  grp(%s, 'fallback', names.slice(), %s);" % (js(name), js(TEST)))
     else:
         members = list(g.get('proxies', []))
+        for rm in REMOVE_FROM.get(name, []):
+            if rm in members:
+                members.remove(rm)
         if name not in NO_INJECT:
             dft = SCENARIO_DEFAULT.get(name)
             if dft:

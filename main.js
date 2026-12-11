@@ -1,7 +1,7 @@
 // =====================================================================
 //  FlClash / mihomo 覆写脚本（由已调优配置自动生成）
 //  生成日期: 2026-12-11
-//  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 875 条规则 -> Apple 直连
+//  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 908 条规则 -> Apple 直连
 //
 //  用法一（最稳）: FlClash -> 配置 -> 选中订阅 -> 右上角「脚本」
 //                -> 粘贴本文件全文 -> 保存 -> 重新拉取订阅
@@ -99,7 +99,7 @@ function main(config) {
   return config;
 }
 
-// ---------- 规则表（875 条）----------
+// ---------- 规则表（908 条）----------
 var RULES = [
   "GEOSITE,private,DIRECT",
   "GEOIP,private,DIRECT,no-resolve",
@@ -254,6 +254,39 @@ var RULES = [
   "DOMAIN-SUFFIX,twitch.tv,📺 流媒体",
   "DOMAIN-SUFFIX,ttvnw.net,📺 流媒体",
   "DOMAIN-SUFFIX,jtvnw.net,📺 流媒体",
+  "DOMAIN-SUFFIX,baidu.com,DIRECT",
+  "DOMAIN-SUFFIX,baidu.cn,DIRECT",
+  "DOMAIN-SUFFIX,baidustatic.com,DIRECT",
+  "DOMAIN-SUFFIX,bdstatic.com,DIRECT",
+  "DOMAIN-SUFFIX,bdimg.com,DIRECT",
+  "DOMAIN-SUFFIX,hiphotos.baidu.com,DIRECT",
+  "DOMAIN-SUFFIX,baiducontent.com,DIRECT",
+  "DOMAIN-SUFFIX,baidupcs.com,DIRECT",
+  "DOMAIN-SUFFIX,bcebos.com,DIRECT",
+  "DOMAIN-SUFFIX,baidubce.com,DIRECT",
+  "DOMAIN-SUFFIX,baiduapp.com,DIRECT",
+  "DOMAIN-SUFFIX,baidufree.com,DIRECT",
+  "DOMAIN-SUFFIX,haosou.com,DIRECT",
+  "DOMAIN-SUFFIX,baidutv.com,DIRECT",
+  "DOMAIN-SUFFIX,qq.com,DIRECT",
+  "DOMAIN-SUFFIX,weixin.qq.com,DIRECT",
+  "DOMAIN-SUFFIX,work.weixin.qq.com,DIRECT",
+  "DOMAIN-SUFFIX,wechat.com,DIRECT",
+  "DOMAIN-SUFFIX,weixinbridge.com,DIRECT",
+  "DOMAIN-SUFFIX,servicewechat.com,DIRECT",
+  "DOMAIN-SUFFIX,qpic.cn,DIRECT",
+  "DOMAIN-SUFFIX,qpic.com,DIRECT",
+  "DOMAIN-SUFFIX,qlogo.cn,DIRECT",
+  "DOMAIN-SUFFIX,gtimg.com,DIRECT",
+  "DOMAIN-SUFFIX,tencent.com,DIRECT",
+  "DOMAIN-SUFFIX,tencent-cloud.com,DIRECT",
+  "DOMAIN-SUFFIX,myqcloud.com,DIRECT",
+  "DOMAIN-SUFFIX,qcloud.com,DIRECT",
+  "DOMAIN-SUFFIX,tencentcos.cn,DIRECT",
+  "DOMAIN-SUFFIX,weiyun.com,DIRECT",
+  "DOMAIN-SUFFIX,y.qq.com,DIRECT",
+  "DOMAIN-SUFFIX,wecom.work,DIRECT",
+  "DOMAIN-SUFFIX,work.weixin.qq.cn,DIRECT",
   "GEOSITE,cn,DIRECT",
   "GEOSITE,geolocation-cn,DIRECT",
   "DOMAIN-SUFFIX,cn,DIRECT",
