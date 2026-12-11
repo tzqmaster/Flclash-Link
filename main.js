@@ -30,6 +30,16 @@ function main(config) {
     return names.filter(function (n) { return re.test(n); });
   }
 
+  // fallback 组内排序：专线/流媒体/稳定类优先（更稳、IP 不易变），高速类兜底
+  function sortFallback(arr) {
+    var prefer = /专线|流媒体|稳定|洛杉矶/;
+    var head = [], tail = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (prefer.test(arr[i])) head.push(arr[i]); else tail.push(arr[i]);
+    }
+    return head.concat(tail);
+  }
+
   // ---------- 2. 重建策略组 ----------
   var groups = [];
   function grp(name, type, members, extra) {
@@ -53,12 +63,12 @@ function main(config) {
   grp("🇺🇸 美国流媒体", 'url-test', pick(/🇺🇸.*流媒体/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
   grp("🇨🇳 台湾专线", 'url-test', pick(/台湾.*专线/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
   grp("🇭🇰 香港专线", 'url-test', pick(/🇭🇰.*专线/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
-  grp("🇭🇰 香港线路", 'select', ["🇭🇰 香港优选"].concat(pick(/🇭🇰/)));
-  grp("🇯🇵 日本线路", 'select', ["🇯🇵 日本优选"].concat(pick(/🇯🇵/)));
-  grp("🇸🇬 新加坡线路", 'select', ["🇸🇬 新加坡优选"].concat(pick(/🇸🇬/)));
-  grp("🇺🇸 美国线路", 'select', ["🇺🇸 美国优选"].concat(pick(/🇺🇸/)));
-  grp("🇬🇧 英国线路", 'select', ["🇬🇧 英国优选"].concat(pick(/🇬🇧/)));
-  grp("🇨🇳 台湾线路", 'select', ["🇨🇳 台湾专线"].concat(pick(/台湾/)));
+  grp("🇭🇰 香港线路", 'fallback', sortFallback(pick(/🇭🇰/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("🇯🇵 日本线路", 'fallback', sortFallback(pick(/🇯🇵/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("🇸🇬 新加坡线路", 'fallback', sortFallback(pick(/🇸🇬/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("🇺🇸 美国线路", 'fallback', sortFallback(pick(/🇺🇸/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("🇬🇧 英国线路", 'fallback', sortFallback(pick(/🇬🇧/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("🇨🇳 台湾线路", 'fallback', sortFallback(pick(/台湾/)), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
   grp("🇯🇵 日本稳定", "fallback", ["🇯🇵日本专线03|BGP|流媒体", "🇯🇵日本专线04|BGP|流媒体", "🇯🇵日本专线02|BGP|流媒体", "🇯🇵日本专线01|BGP|流媒体", "🇯🇵日本高速03|BGP|CUCM", "🇯🇵日本高速02|BGP|CUCM", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"], {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 5000, "expected-status": 204, "max-failed-times": 2});
   grp("🚀 节点选择", "select", ["♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港优选", "🇯🇵 日本优选", "🇸🇬 新加坡优选", "🇺🇸 美国优选", "🇬🇧 英国优选", "🇺🇸 美国流媒体", "🇨🇳 台湾专线", "🇯🇵 日本专线", "🇸🇬 新加坡专线", "DIRECT", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]);
   grp("🎯 Google", "select", ["🇭🇰 香港优选", "🇯🇵 日本专线", "🇯🇵 日本优选", "🇯🇵 日本稳定", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"], {"include-all-proxies": true});

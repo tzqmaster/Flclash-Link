@@ -98,8 +98,10 @@ for g in groups:
             (", " + js(extra)) if extra else ""))
 
 for gname, pat, auto in LINE_GROUPS:
+    # fallback 组：成员 = 该地区全部节点（纯节点，不套 url-test 组），
+    # sortFallback 把专线/流媒体/稳定类排前面、高速类兜底 —— 第一个可用即为主节点
     lines_line.append(
-        "  grp(%s, 'select', [%s].concat(pick(/%s/)));" % (js(gname), js(auto), pat))
+        "  grp(%s, 'fallback', sortFallback(pick(/%s/)), %s);" % (js(gname), pat, js(TEST)))
 
 GROUPS_JS = "\n".join(lines_head + lines_region + lines_line + lines_scene)
 TOTAL_GROUPS = len(groups) + len(LINE_GROUPS)
@@ -136,6 +138,16 @@ function main(config) {
 
   function pick(re) {
     return names.filter(function (n) { return re.test(n); });
+  }
+
+  // fallback 组内排序：专线/流媒体/稳定类优先（更稳、IP 不易变），高速类兜底
+  function sortFallback(arr) {
+    var prefer = /专线|流媒体|稳定|洛杉矶/;
+    var head = [], tail = [];
+    for (var i = 0; i < arr.length; i++) {
+      if (prefer.test(arr[i])) head.push(arr[i]); else tail.push(arr[i]);
+    }
+    return head.concat(tail);
   }
 
   // ---------- 2. 重建策略组 ----------
