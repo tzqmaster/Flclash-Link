@@ -13,6 +13,7 @@ FlClash 的 URL 型覆写脚本按 URL 缓存（scripts/<hash>.js）。只要 UR
   python3 tools/sync_to_flclash.py --dry-run  # 只看会做什么
 """
 
+import hashlib
 import io
 import json
 import os
@@ -84,21 +85,25 @@ def main():
     scripts = find_script_files()
     if not scripts:
         log("✗ 没找到 FlClash 脚本登记（scripts 表为空或客户端未运行过）")
+    src_hash = hashlib.md5(io.open(MAIN_JS, "rb").read()).hexdigest()
     for sid, (url, cache) in scripts.items():
         old_n = 0
+        old_hash = ""
         if os.path.exists(cache):
             try:
                 old_n = len(extract_js_rules(cache))
             except Exception:
                 old_n = -1
+            old_hash = hashlib.md5(open(cache, "rb").read()).hexdigest()
         log("  脚本 %s" % sid)
         log("    URL   : %s" % url)
         log("    缓存  : %s (%s 条)" % (cache, old_n))
         if dry:
-            log("    [dry-run] 将覆盖为 %d 条" % len(js_rules))
+            same = old_hash == src_hash
+            log("    [dry-run] %s" % ("内容已一致" if same else "将覆盖为 %d 条" % len(js_rules)))
             continue
-        if old_n == len(js_rules):
-            log("    已是最新，跳过")
+        if old_hash == src_hash:
+            log("    内容一致，跳过")
             continue
         if os.path.exists(cache):
             shutil.copy2(cache, cache + ".bak-%s" % time.strftime("%Y%m%d-%H%M%S"))
