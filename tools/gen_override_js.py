@@ -74,9 +74,11 @@ for g in groups:
         typ, pat, opts = REGION[name]
         lines_region.append("  grp(%s, '%s', pick(/%s/), %s);" % (js(name), typ, pat, js(opts)))
     elif name == ALL_GROUP:
-        lines_head.append("  grp(%s, 'url-test', names.slice(), %s);" % (js(name), js(URLTEST)))
+        # 自动选择：全部节点 + 6 个地区线路组（组内含 fallback，选区即整区故障转移）
+        lines_head.append("  grp(%s, 'url-test', names.slice().concat(%s), %s);" % (js(name), js(LINE_NAMES), js(URLTEST)))
     elif name == FB_GROUP:
-        lines_head.append("  grp(%s, 'fallback', names.slice(), %s);" % (js(name), js(TEST)))
+        # 故障转移：全部节点 + 6 个地区线路组
+        lines_head.append("  grp(%s, 'fallback', names.slice().concat(%s), %s);" % (js(name), js(LINE_NAMES), js(TEST)))
     else:
         members = list(g.get('proxies', []))
         for rm in REMOVE_FROM.get(name, []):

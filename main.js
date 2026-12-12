@@ -1,6 +1,6 @@
 // =====================================================================
 //  FlClash / mihomo 覆写脚本（由已调优配置自动生成）
-//  生成日期: 2026-12-11
+//  生成日期: 2026-12-13
 //  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 908 条规则 -> Apple 直连
 //
 //  用法一（最稳）: FlClash -> 配置 -> 选中订阅 -> 右上角「脚本」
@@ -51,8 +51,8 @@ function main(config) {
     groups.push(g);
   }
 
-  grp("♻️ 自动选择", 'url-test', names.slice(), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
-  grp("🛡️ 故障转移", 'fallback', names.slice(), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
+  grp("♻️ 自动选择", 'url-test', names.slice().concat(["🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
+  grp("🛡️ 故障转移", 'fallback', names.slice().concat(["🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3});
   grp("🇭🇰 香港优选", 'url-test', pick(/🇭🇰/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
   grp("🇯🇵 日本优选", 'url-test', pick(/🇯🇵/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
   grp("🇸🇬 新加坡优选", 'url-test', pick(/🇸🇬/), {"url": "https://www.google.com/generate_204", "interval": 300, "lazy": false, "timeout": 8000, "expected-status": 204, "max-failed-times": 3, "tolerance": 50});
@@ -255,7 +255,7 @@ var RULES = [
   "DOMAIN-SUFFIX,ttvnw.net,📺 流媒体",
   "DOMAIN-SUFFIX,jtvnw.net,📺 流媒体",
   "DOMAIN-SUFFIX,bdurl.net,DIRECT",
-    "DOMAIN-SUFFIX,baidu.com,DIRECT",
+  "DOMAIN-SUFFIX,baidu.com,DIRECT",
   "DOMAIN-SUFFIX,baidu.cn,DIRECT",
   "DOMAIN-SUFFIX,baidustatic.com,DIRECT",
   "DOMAIN-SUFFIX,bdstatic.com,DIRECT",
@@ -312,7 +312,7 @@ var RULES = [
   "DOMAIN-SUFFIX,ibyteimg.com,DIRECT",
   "DOMAIN-SUFFIX,bytecdn.cn,DIRECT",
   "DOMAIN-SUFFIX,bytedance.com,DIRECT",
-    "DOMAIN-SUFFIX,bytedapm.com,DIRECT",
+  "DOMAIN-SUFFIX,bytedapm.com,DIRECT",
   "DOMAIN-SUFFIX,zijieapi.com,DIRECT",
   "DOMAIN-SUFFIX,feishu.cn,DIRECT",
   "DOMAIN-SUFFIX,feishucdn.com,DIRECT",

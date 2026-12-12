@@ -62,6 +62,12 @@ proxy-groups: #!replace
     - 🇺🇸美国04|流媒体|0.1x
     - 🇺🇸美国05|流媒体|0.1x
     - 🇨🇳台湾高速02|BGP|流媒体
+    - 🇭🇰 香港线路
+    - 🇯🇵 日本线路
+    - 🇸🇬 新加坡线路
+    - 🇺🇸 美国线路
+    - 🇬🇧 英国线路
+    - 🇨🇳 台湾线路
     url: https://www.google.com/generate_204
     interval: 300
     lazy: false
@@ -117,6 +123,12 @@ proxy-groups: #!replace
     - 🇺🇸美国04|流媒体|0.1x
     - 🇺🇸美国05|流媒体|0.1x
     - 🇨🇳台湾高速02|BGP|流媒体
+    - 🇭🇰 香港线路
+    - 🇯🇵 日本线路
+    - 🇸🇬 新加坡线路
+    - 🇺🇸 美国线路
+    - 🇬🇧 英国线路
+    - 🇨🇳 台湾线路
     url: https://www.google.com/generate_204
     interval: 300
     lazy: false
