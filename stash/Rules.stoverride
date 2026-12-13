@@ -1,6 +1,6 @@
 # =====================================================================
 #  Stash 覆写文件 (.stoverride)  ——  rules + proxy-groups，不含任何节点凭据
-#  由 tools/gen_stash_override.py 生成  |  组: 28 / 规则: 908
+#  由 tools/gen_stash_override.py 生成  |  组: 28 / 规则: 909
 #
 #  用法（Stash iOS）：
 #    1) 先在 Stash「配置」导入你的机场订阅（含节点，与电脑端同一机场），拉到最新；
@@ -738,6 +738,7 @@ rules: #!replace
   - 'DOMAIN-SUFFIX,y.qq.com,DIRECT'
   - 'DOMAIN-SUFFIX,wecom.work,DIRECT'
   - 'DOMAIN-SUFFIX,work.weixin.qq.cn,DIRECT'
+  - 'DOMAIN-SUFFIX,immersivetranslate.com,🎯 Google'
   - 'GEOSITE,cn,DIRECT'
   - 'GEOSITE,geolocation-cn,DIRECT'
   - 'DOMAIN-SUFFIX,cn,DIRECT'

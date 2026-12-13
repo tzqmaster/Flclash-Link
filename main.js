@@ -1,7 +1,7 @@
 // =====================================================================
 //  FlClash / mihomo 覆写脚本（由已调优配置自动生成）
 //  生成日期: 2026-12-13
-//  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 908 条规则 -> Apple 直连
+//  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 909 条规则 -> Apple 直连
 //
 //  用法一（最稳）: FlClash -> 配置 -> 选中订阅 -> 右上角「脚本」
 //                -> 粘贴本文件全文 -> 保存 -> 重新拉取订阅
@@ -99,7 +99,7 @@ function main(config) {
   return config;
 }
 
-// ---------- 规则表（908 条）----------
+// ---------- 规则表（909 条）----------
 var RULES = [
   "GEOSITE,private,DIRECT",
   "GEOIP,private,DIRECT,no-resolve",
@@ -288,6 +288,7 @@ var RULES = [
   "DOMAIN-SUFFIX,y.qq.com,DIRECT",
   "DOMAIN-SUFFIX,wecom.work,DIRECT",
   "DOMAIN-SUFFIX,work.weixin.qq.cn,DIRECT",
+  "DOMAIN-SUFFIX,immersivetranslate.com,🎯 Google",
   "GEOSITE,cn,DIRECT",
   "GEOSITE,geolocation-cn,DIRECT",
   "DOMAIN-SUFFIX,cn,DIRECT",
