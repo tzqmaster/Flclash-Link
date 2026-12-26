@@ -25,11 +25,11 @@ proxy-groups: #!replace
     - 🇭🇰香港高速03|BGP|CMCU
     - 🇭🇰香港高速04|BGP|CMCU
     - 🇭🇰香港高速05|BGP|CMCU
-    - 🇸🇬新加坡高速01|BGP|CTCUCM
-    - 🇸🇬新加坡高速02|BGP|CTCUCM
-    - 🇸🇬新加坡高速03|BGP|CTCUCM
-    - 🇸🇬新加坡高速04|BGP|CTCUCM
-    - 🇸🇬新加坡高速05|BGP|CTCUCM
+    - 🇸🇬新加坡高速01|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速02|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速03|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速04|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速05|BGP|CTCUCM|0.5x
     - 🇸🇬新加坡高速06|BGP|CTCU
     - 🇸🇬新加坡高速07|BGP|CTCU
     - 🇸🇬新加坡高速08|BGP|CTCU
@@ -86,11 +86,11 @@ proxy-groups: #!replace
     - 🇭🇰香港高速03|BGP|CMCU
     - 🇭🇰香港高速04|BGP|CMCU
     - 🇭🇰香港高速05|BGP|CMCU
-    - 🇸🇬新加坡高速01|BGP|CTCUCM
-    - 🇸🇬新加坡高速02|BGP|CTCUCM
-    - 🇸🇬新加坡高速03|BGP|CTCUCM
-    - 🇸🇬新加坡高速04|BGP|CTCUCM
-    - 🇸🇬新加坡高速05|BGP|CTCUCM
+    - 🇸🇬新加坡高速01|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速02|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速03|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速04|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速05|BGP|CTCUCM|0.5x
     - 🇸🇬新加坡高速06|BGP|CTCU
     - 🇸🇬新加坡高速07|BGP|CTCU
     - 🇸🇬新加坡高速08|BGP|CTCU
@@ -175,11 +175,11 @@ proxy-groups: #!replace
   - name: 🇸🇬 新加坡优选
     type: url-test
     proxies:
-    - 🇸🇬新加坡高速01|BGP|CTCUCM
-    - 🇸🇬新加坡高速02|BGP|CTCUCM
-    - 🇸🇬新加坡高速03|BGP|CTCUCM
-    - 🇸🇬新加坡高速04|BGP|CTCUCM
-    - 🇸🇬新加坡高速05|BGP|CTCUCM
+    - 🇸🇬新加坡高速01|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速02|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速03|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速04|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速05|BGP|CTCUCM|0.5x
     - 🇸🇬新加坡高速06|BGP|CTCU
     - 🇸🇬新加坡高速07|BGP|CTCU
     - 🇸🇬新加坡高速08|BGP|CTCU
@@ -333,11 +333,11 @@ proxy-groups: #!replace
     proxies:
     - 🇸🇬新加坡专线01|BGP|流媒体
     - 🇸🇬新加坡专线02|BGP|流媒体
-    - 🇸🇬新加坡高速01|BGP|CTCUCM
-    - 🇸🇬新加坡高速02|BGP|CTCUCM
-    - 🇸🇬新加坡高速03|BGP|CTCUCM
-    - 🇸🇬新加坡高速04|BGP|CTCUCM
-    - 🇸🇬新加坡高速05|BGP|CTCUCM
+    - 🇸🇬新加坡高速01|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速02|BGP|CTCUCM|0.8x
+    - 🇸🇬新加坡高速03|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速04|BGP|CTCUCM|0.5x
+    - 🇸🇬新加坡高速05|BGP|CTCUCM|0.5x
     - 🇸🇬新加坡高速06|BGP|CTCU
     - 🇸🇬新加坡高速07|BGP|CTCU
     - 🇸🇬新加坡高速08|BGP|CTCU
