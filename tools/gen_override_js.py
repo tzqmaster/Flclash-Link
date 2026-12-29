@@ -58,6 +58,14 @@ SCENARIO_DEFAULT = {
 NO_INJECT = {'🧪 节点测速'}
 # 🌐 未匹配 不引用 🚀 节点选择——否则节点选择会被折叠、首页看不到
 REMOVE_FROM = {'🌐 未匹配': ['🚀 节点选择']}
+# 这两个 fallback 组原先写死了日本节点名，机场一改名就 Not find；
+# 改为动态 pick 从实际订阅节点里取，后面只拼兜底的地区线路组。
+JP_FALLBACK = {
+    '🇯🇵 日本稳定': ["🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路",
+                  "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"],
+    '🤖 AI': ["🇸🇬 新加坡优选", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路",
+             "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"],
+}
 
 
 def js(v):
@@ -100,8 +108,12 @@ for g in groups:
                   'max-failed-times', 'tolerance'):
             if k in g:
                 extra[k] = g[k]
+        if name in JP_FALLBACK:
+            members_js = "pick(/🇯🇵.*专线/).concat(pick(/🇯🇵日本高速0[23]\\|BGP/), %s)" % js(JP_FALLBACK[name])
+        else:
+            members_js = js(members)
         lines_scene.append("  grp(%s, %s, %s%s);" % (
-            js(name), js(g['type']), js(members),
+            js(name), js(g['type']), members_js,
             (", " + js(extra)) if extra else ""))
 
 for gname, pat, auto in LINE_GROUPS:
