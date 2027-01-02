@@ -1,6 +1,6 @@
 # =====================================================================
 #  Stash 覆写文件 (.stoverride)  ——  rules + proxy-groups，不含任何节点凭据
-#  由 tools/gen_stash_override.py 生成  |  组: 28 / 规则: 1336
+#  由 tools/gen_stash_override.py 生成  |  组: 29 / 规则: 1345
 #
 #  用法（Stash iOS）：
 #    1) 先在 Stash「配置」导入你的机场订阅（含节点，与电脑端同一机场），拉到最新；
@@ -545,6 +545,24 @@ proxy-groups: #!replace
     - 🇺🇸 美国线路
     - 🇬🇧 英国线路
     - 🇨🇳 台湾线路
+  - name: 🪟 微软商店
+    type: select
+    proxies:
+    - DIRECT
+    - ♻️ 自动选择
+    - 🛡️ 故障转移
+    - 🇭🇰 香港优选
+    - 🇯🇵 日本优选
+    - 🇸🇬 新加坡优选
+    - 🇺🇸 美国优选
+    - 🇬🇧 英国优选
+    - 🇭🇰 香港线路
+    - 🇯🇵 日本线路
+    - 🇸🇬 新加坡线路
+    - 🇺🇸 美国线路
+    - 🇬🇧 英国线路
+    - 🇨🇳 台湾线路
+    include-all-proxies: true
   - name: 🧪 节点测速
     type: select
     proxies:
@@ -568,6 +586,15 @@ rules: #!replace
   - 'DOMAIN-SUFFIX,smoot.apple.com,🚀 节点选择'
   - 'DOMAIN-SUFFIX,smp-device-content.apple.com,🚀 节点选择'
   - 'DOMAIN-SUFFIX,xp.apple.com,🚀 节点选择'
+  - 'DOMAIN-SUFFIX,apps.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,store.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,displaycatalog.mp.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,delivery.mp.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,dsx.mp.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,licensing.mp.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,purchase.mp.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,store.images.microsoft.com,🪟 微软商店'
+  - 'DOMAIN-SUFFIX,wns.windows.com,🪟 微软商店'
   - 'DOMAIN-SUFFIX,10000.cn,DIRECT'
   - 'DOMAIN-SUFFIX,10010.com,DIRECT'
   - 'DOMAIN-SUFFIX,10086.cn,DIRECT'
@@ -910,7 +937,7 @@ rules: #!replace
   - 'DOMAIN-SUFFIX,microsoft.com,DIRECT'
   - 'DOMAIN-SUFFIX,microsoft365.com,DIRECT'
   - 'DOMAIN-SUFFIX,microsoftpersonalcontent.com,DIRECT'
-  - 'DOMAIN-SUFFIX,microsoftstore.com,DIRECT'
+  - 'DOMAIN-SUFFIX,microsoftstore.com,🪟 微软商店'
   - 'DOMAIN-SUFFIX,microsoftstream.com,DIRECT'
   - 'DOMAIN-SUFFIX,migu.cn,DIRECT'
   - 'DOMAIN-SUFFIX,migu.com,DIRECT'
@@ -1431,7 +1458,7 @@ rules: #!replace
   - 'DOMAIN-SUFFIX,nintendo.net,🚀 节点选择'
   - 'DOMAIN-SUFFIX,playstation.com,🚀 节点选择'
   - 'DOMAIN-SUFFIX,playstation.net,🚀 节点选择'
-  - 'DOMAIN-SUFFIX,xboxlive.com,🚀 节点选择'
+  - 'DOMAIN-SUFFIX,xboxlive.com,🪟 微软商店'
   - 'DOMAIN-SUFFIX,minecraft.net,🚀 节点选择'
   - 'DOMAIN-SUFFIX,mojang.com,🚀 节点选择'
   - 'DOMAIN-SUFFIX,roblox.com,🚀 节点选择'
@@ -1840,7 +1867,7 @@ rules: #!replace
   - 'GEOSITE,epicgames,🚀 节点选择'
   - 'GEOSITE,nintendo,🚀 节点选择'
   - 'GEOSITE,playstation,🚀 节点选择'
-  - 'GEOSITE,xbox,🚀 节点选择'
+  - 'GEOSITE,xbox,🪟 微软商店'
   - 'GEOSITE,blizzard,🚀 节点选择'
   - 'GEOSITE,riot,🚀 节点选择'
   - 'GEOSITE,notion,🚀 节点选择'

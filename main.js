@@ -1,7 +1,7 @@
 // =====================================================================
 //  FlClash / mihomo 覆写脚本（由已调优配置自动生成）
 //  生成日期: 2026-12-13
-//  作用: 剔除伪节点 -> 重建 28 个策略组 -> 覆盖 909 条规则 -> Apple 直连
+//  作用: 剔除伪节点 -> 重建 29 个策略组 -> 覆盖 1345 条规则 -> Apple 直连
 //
 //  用法一（最稳）: FlClash -> 配置 -> 选中订阅 -> 右上角「脚本」
 //                -> 粘贴本文件全文 -> 保存 -> 重新拉取订阅
@@ -78,6 +78,7 @@ function main(config) {
   grp("🐦 X/Twitter", "select", ["🇭🇰 香港优选", "🇯🇵 日本优选", "🇯🇵 日本专线", "🇺🇸 美国优选", "🇸🇬 新加坡优选", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]);
   grp("📺 流媒体", "select", ["🇺🇸 美国流媒体", "🇨🇳 台湾专线", "🇭🇰 香港优选", "🇯🇵 日本专线", "🇸🇬 新加坡专线", "🇯🇵 日本优选", "DIRECT", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]);
   grp("🌐 未匹配", "select", ["DIRECT", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港优选", "🇯🇵 日本优选", "🇸🇬 新加坡优选", "🇺🇸 美国优选", "🇬🇧 英国优选", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"]);
+  grp("🪟 微软商店", "select", ["DIRECT", "♻️ 自动选择", "🛡️ 故障转移", "🇭🇰 香港优选", "🇯🇵 日本优选", "🇸🇬 新加坡优选", "🇺🇸 美国优选", "🇬🇧 英国优选", "🇭🇰 香港线路", "🇯🇵 日本线路", "🇸🇬 新加坡线路", "🇺🇸 美国线路", "🇬🇧 英国线路", "🇨🇳 台湾线路"], {"include-all-proxies": true});
   grp("🧪 节点测速", "select", ["DIRECT"], {"include-all-proxies": true});
 
   config['proxy-groups'] = groups;
@@ -99,7 +100,7 @@ function main(config) {
   return config;
 }
 
-// ---------- 规则表（1336 条）----------
+// ---------- 规则表（1345 条）----------
 var RULES = [
   "DOMAIN,apiv1.56smart.com,DIRECT",
   "DOMAIN,localhost,DIRECT",
@@ -118,6 +119,15 @@ var RULES = [
   "DOMAIN-SUFFIX,smoot.apple.com,🚀 节点选择",
   "DOMAIN-SUFFIX,smp-device-content.apple.com,🚀 节点选择",
   "DOMAIN-SUFFIX,xp.apple.com,🚀 节点选择",
+  "DOMAIN-SUFFIX,apps.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,store.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,displaycatalog.mp.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,delivery.mp.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,dsx.mp.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,licensing.mp.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,purchase.mp.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,store.images.microsoft.com,🪟 微软商店",
+  "DOMAIN-SUFFIX,wns.windows.com,🪟 微软商店",
   "DOMAIN-SUFFIX,10000.cn,DIRECT",
   "DOMAIN-SUFFIX,10010.com,DIRECT",
   "DOMAIN-SUFFIX,10086.cn,DIRECT",
@@ -460,7 +470,7 @@ var RULES = [
   "DOMAIN-SUFFIX,microsoft.com,DIRECT",
   "DOMAIN-SUFFIX,microsoft365.com,DIRECT",
   "DOMAIN-SUFFIX,microsoftpersonalcontent.com,DIRECT",
-  "DOMAIN-SUFFIX,microsoftstore.com,DIRECT",
+  "DOMAIN-SUFFIX,microsoftstore.com,🪟 微软商店",
   "DOMAIN-SUFFIX,microsoftstream.com,DIRECT",
   "DOMAIN-SUFFIX,migu.cn,DIRECT",
   "DOMAIN-SUFFIX,migu.com,DIRECT",
@@ -981,7 +991,7 @@ var RULES = [
   "DOMAIN-SUFFIX,nintendo.net,🚀 节点选择",
   "DOMAIN-SUFFIX,playstation.com,🚀 节点选择",
   "DOMAIN-SUFFIX,playstation.net,🚀 节点选择",
-  "DOMAIN-SUFFIX,xboxlive.com,🚀 节点选择",
+  "DOMAIN-SUFFIX,xboxlive.com,🪟 微软商店",
   "DOMAIN-SUFFIX,minecraft.net,🚀 节点选择",
   "DOMAIN-SUFFIX,mojang.com,🚀 节点选择",
   "DOMAIN-SUFFIX,roblox.com,🚀 节点选择",
@@ -1390,7 +1400,7 @@ var RULES = [
   "GEOSITE,epicgames,🚀 节点选择",
   "GEOSITE,nintendo,🚀 节点选择",
   "GEOSITE,playstation,🚀 节点选择",
-  "GEOSITE,xbox,🚀 节点选择",
+  "GEOSITE,xbox,🪟 微软商店",
   "GEOSITE,blizzard,🚀 节点选择",
   "GEOSITE,riot,🚀 节点选择",
   "GEOSITE,notion,🚀 节点选择",
